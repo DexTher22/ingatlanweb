@@ -16,13 +16,15 @@ import Swal from 'sweetalert2'
 import {
     getProperties,
     createProperty,
-    deleteProperty
+    deleteProperty,
+    updateProperty
 } from './propertyService.js'
 
 // deleteProperty(13)
 
 console.log(await getProperties())
 var propertyList = await getProperties()
+var adding = true
 
 const doc = {
     tbody: document.querySelector('#tbody'),
@@ -110,7 +112,11 @@ doc.aboutButton.addEventListener('click', () => {
 })
 
 function startSave(property) {
-    createNewProperty(property)
+    if(adding) {
+        createNewProperty(property)
+    }else {
+        updateOneProperty(property)
+    }
     
 }
 async function createNewProperty(property) {
@@ -120,9 +126,22 @@ async function createNewProperty(property) {
     console.log(res)
     doc.propertyForm.reset()
 }
-function updateOneProperty() { }
+async function updateOneProperty(property) { 
+    console.log(property)
+    await updateProperty(property)
+    propertyList = propertyList.map(prop => {
+        if(prop.id === property.id) {
+            return property
+        }else {
+            return prop
+        }
+    })
+    render()
+    adding = true
+}
 
 function editProperty(e) {
+    adding = false
     propertyForm.id.value = e.getAttribute('data-id')
     propertyForm.type.value = e.getAttribute('data-type')
     propertyForm.price.value = e.getAttribute('data-price')

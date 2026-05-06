@@ -42,4 +42,21 @@ async function deleteProperty(id) {
     }
 }
 
-export { getProperties, createProperty, deleteProperty }
+async function updateProperty(property) {
+    try {
+        const response = await fetch(url + "/" + property.id, {
+            method: 'PUT',
+            body: JSON.stringify(property),
+            headers : {
+                "Content-Type" : "application/json"
+            }
+        })
+        const result = await response.json()
+        return result
+    } catch (error) {
+        console.error("Hiba az ingatlan frissítésekor!")
+        console.error(error)
+    }
+}
+
+export { getProperties, createProperty, deleteProperty, updateProperty }
